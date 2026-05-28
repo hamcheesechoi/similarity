@@ -77,6 +77,11 @@ TEST_F(similarity_checker_fixture, total_score_0_no_common_char) {
 	EXPECT_EQ(sc.get_total_score("A", "BB"), 0);
 }
 
+TEST_F(similarity_checker_fixture, total_score_70) {
+	// "AA" vs "AAA": length=30(gap=1,min=2,ratio=0.5), alpha=40(A 공통, same=1,total=1)
+	EXPECT_EQ(sc.get_total_score("AA", "AAA"), 70);
+}
+
 TEST_F(similarity_checker_fixture, total_score_60) {
 	// "ABC" vs "DEF": length=60(gap=0), alpha=0(공통 문자 없음)
 	EXPECT_EQ(sc.get_total_score("ABC", "DEF"), 60);
