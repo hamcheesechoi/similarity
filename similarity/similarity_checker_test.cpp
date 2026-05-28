@@ -65,6 +65,18 @@ TEST_F(similarity_checker_fixture, alpha_partial_overlap) {
 	EXPECT_EQ(sc.get_alpha_score("ABC", "ABD"), 0);
 }
 
+// --- get_total_score ---
+
+TEST_F(similarity_checker_fixture, total_score_100_both_empty) {
+	EXPECT_EQ(sc.get_total_score("", ""), 100);
+}
+TEST_F(similarity_checker_fixture, total_score_100_same_string) {
+	EXPECT_EQ(sc.get_total_score("ABC", "ABC"), 100);
+}
+TEST_F(similarity_checker_fixture, total_score_100_anagram) {
+	EXPECT_EQ(sc.get_total_score("ASD", "DSA"), 100);
+}
+
 int main() {
 	testing::InitGoogleTest();
 	return RUN_ALL_TESTS();
