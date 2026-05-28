@@ -2,7 +2,7 @@
 
 class similarity_checker {
 public:
-	int get_length_score(const std::string& s1, const std::string& s2) {
+	double get_length_score(const std::string& s1, const std::string& s2) {
 		const std::size_t s1_length = s1.length();
 		const std::size_t s2_length = s2.length();
 
@@ -25,6 +25,6 @@ public:
 		}
 
 		const double raw_score = (1.0 - gap_ratio) * 60.0;
-		return static_cast<int>(raw_score + 0.5); // 반올림하여 정수 반환
+		return raw_score;
 	}
 };
