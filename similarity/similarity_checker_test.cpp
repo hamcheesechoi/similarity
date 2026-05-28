@@ -77,6 +77,11 @@ TEST_F(similarity_checker_fixture, total_score_0_no_common_char) {
 	EXPECT_EQ(sc.get_total_score("A", "BB"), 0);
 }
 
+TEST_F(similarity_checker_fixture, total_score_15) {
+	// "ABCDEFA" vs "ABAA": length=15(gap=3,min=4,ratio=0.75), alpha=0(same_cnt=2,total=6)
+	EXPECT_EQ(sc.get_total_score("ABCDEFA", "ABAA"), 15);
+}
+
 TEST_F(similarity_checker_fixture, total_score_100_both_empty) {
 	EXPECT_EQ(sc.get_total_score("", ""), 100);
 }
