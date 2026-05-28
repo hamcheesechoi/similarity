@@ -65,7 +65,17 @@ TEST_F(similarity_checker_fixture, alpha_partial_overlap) {
 	EXPECT_EQ(sc.get_alpha_score("ABC", "ABD"), 0);
 }
 
-// --- get_total_score ---
+// --- get_total_score (0~100) ---
+
+TEST_F(similarity_checker_fixture, total_score_0_one_empty) {
+	// length=0(min_len==0), alpha=0(same_cnt=0)
+	EXPECT_EQ(sc.get_total_score("", "ABC"), 0);
+	EXPECT_EQ(sc.get_total_score("ABC", ""), 0);
+}
+TEST_F(similarity_checker_fixture, total_score_0_no_common_char) {
+	// length=0(gap_ratio>=1), alpha=0(same_cnt=0)
+	EXPECT_EQ(sc.get_total_score("A", "BB"), 0);
+}
 
 TEST_F(similarity_checker_fixture, total_score_100_both_empty) {
 	EXPECT_EQ(sc.get_total_score("", ""), 100);
