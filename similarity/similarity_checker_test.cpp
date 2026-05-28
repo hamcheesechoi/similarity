@@ -6,56 +6,65 @@ public:
 	similarity_checker sc;
 };
 
-TEST_F(similarity_checker_fixture, same_length) {
-	std::string s1 = "ABC";
-	std::string s2 = "ABC";
-	EXPECT_EQ(sc.get_length_score(s1, s2), 60);
+// --- get_length_score ---
+
+TEST_F(similarity_checker_fixture, length_both_empty) {
+	EXPECT_EQ(sc.get_length_score("", ""), 60);
 }
-TEST_F(similarity_checker_fixture, zero_score) {
-	std::string s1 = "ABC";
-	std::string s2 = "A";
-	EXPECT_EQ(sc.get_length_score(s1, s2), 0);
+TEST_F(similarity_checker_fixture, length_one_empty) {
+	EXPECT_EQ(sc.get_length_score("ABC", ""), 0);
+	EXPECT_EQ(sc.get_length_score("", "ABC"), 0);
 }
-TEST_F(similarity_checker_fixture, half_score) {
-	std::string s1 = "ABCDEF";
-	std::string s2 = "ABAA";
-	EXPECT_EQ(sc.get_length_score(s1, s2), 30);
+TEST_F(similarity_checker_fixture, length_same_length) {
+	EXPECT_EQ(sc.get_length_score("ABC", "ABC"), 60);
 }
-TEST_F(similarity_checker_fixture, 15_score) {
-	std::string s1 = "ABCDEFA";
-	std::string s2 = "ABAA";
-	EXPECT_EQ(sc.get_length_score(s1, s2), 15);
+TEST_F(similarity_checker_fixture, length_same_length_diff_content) {
+	EXPECT_EQ(sc.get_length_score("ABC", "XYZ"), 60);
 }
-TEST_F(similarity_checker_fixture, alpha_empty_string) {
-	std::string s1 = "ABCDEFA";
-	std::string s2 = "";
-	EXPECT_EQ(sc.get_alpha_score(s1, s2), 0);
+TEST_F(similarity_checker_fixture, length_zero_score) {
+	EXPECT_EQ(sc.get_length_score("ABC", "A"), 0);
 }
-TEST_F(similarity_checker_fixture, alpha_both_empty_string) {
-	std::string s1 = "";
-	std::string s2 = "";
-	EXPECT_EQ(sc.get_alpha_score(s1, s2), 40);
+TEST_F(similarity_checker_fixture, length_half_score) {
+	EXPECT_EQ(sc.get_length_score("ABCDEF", "ABAA"), 30);
+}
+TEST_F(similarity_checker_fixture, length_15_score) {
+	EXPECT_EQ(sc.get_length_score("ABCDEFA", "ABAA"), 15);
+}
+
+// --- get_alpha_score ---
+
+TEST_F(similarity_checker_fixture, alpha_both_empty) {
+	EXPECT_EQ(sc.get_alpha_score("", ""), 40);
+}
+TEST_F(similarity_checker_fixture, alpha_s1_empty) {
+	EXPECT_EQ(sc.get_alpha_score("", "ABC"), 0);
+}
+TEST_F(similarity_checker_fixture, alpha_s2_empty) {
+	EXPECT_EQ(sc.get_alpha_score("ABCDEFA", ""), 0);
+}
+TEST_F(similarity_checker_fixture, alpha_single_char_same) {
+	EXPECT_EQ(sc.get_alpha_score("A", "A"), 40);
+}
+TEST_F(similarity_checker_fixture, alpha_same_content) {
+	EXPECT_EQ(sc.get_alpha_score("ABC", "ABC"), 40);
 }
 TEST_F(similarity_checker_fixture, alpha_ASD_DSA) {
-	std::string s1 = "ASD";
-	std::string s2 = "DSA";
-	EXPECT_EQ(sc.get_alpha_score(s1, s2), 40);
-}
-TEST_F(similarity_checker_fixture, alpha_A_BB) {
-	std::string s1 = "A";
-	std::string s2 = "BB";
-	EXPECT_EQ(sc.get_alpha_score(s1, s2), 0);
+	EXPECT_EQ(sc.get_alpha_score("ASD", "DSA"), 40);
 }
 TEST_F(similarity_checker_fixture, alpha_AAABB_BA) {
-	std::string s1 = "AAABB";
-	std::string s2 = "BA";
-	EXPECT_EQ(sc.get_alpha_score(s1, s2), 40);
+	EXPECT_EQ(sc.get_alpha_score("AAABB", "BA"), 40);
+}
+TEST_F(similarity_checker_fixture, alpha_A_BB) {
+	EXPECT_EQ(sc.get_alpha_score("A", "BB"), 0);
 }
 TEST_F(similarity_checker_fixture, alpha_AA_AAE) {
-	std::string s1 = "AA";
-	std::string s2 = "AAE";
-	EXPECT_EQ(sc.get_alpha_score(s1, s2), 0);
+	EXPECT_EQ(sc.get_alpha_score("AA", "AAE"), 0);
 }
+TEST_F(similarity_checker_fixture, alpha_partial_overlap) {
+	// same_cnt=2(A,B), total_cnt=4(A,B,C,D) -> 2/4=0(int) -> 0
+	EXPECT_EQ(sc.get_alpha_score("ABC", "ABD"), 0);
+}
+
 int main() {
 	testing::InitGoogleTest();
 	return RUN_ALL_TESTS();
