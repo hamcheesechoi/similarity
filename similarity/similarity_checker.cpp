@@ -37,12 +37,26 @@ public:
 		}
 
 		int same_cnt = 0;
-		for (std::size_t i = 0; i < std::min(s1_length, s2_length); ++i) {
-			if (s1[i] == s2[i]) {
-				++same_cnt;
+		{
+			int freq1[26] = {0}, freq2[26] = {0};
+			for (char c : s1) if ('A' <= c && c <= 'Z') ++freq1[c - 'A'];
+			for (char c : s2) if ('A' <= c && c <= 'Z') ++freq2[c - 'A'];
+			for (int i = 0; i < 26; ++i) if (freq1[i] > 0 && freq2[i] > 0) ++same_cnt;
+		}
+
+		int total_cnt = 0;
+		int alpha_cnt[26] = { 0 };
+		for (std::size_t i = 0; i < s1_length; i++) {
+			alpha_cnt[s1[i] - 'A']++;
+		}
+		for (std::size_t j = 0; j < s2_length; j++) {
+			alpha_cnt[s2[j] - 'A']++;
+		}
+		for (int i = 0; i < 26; i++) {
+			if (alpha_cnt[i] > 0) {
+				total_cnt++;
 			}
 		}
-		int total_cnt = s1_length + s2_length;
 		return same_cnt / total_cnt * 40;
 	}
 };

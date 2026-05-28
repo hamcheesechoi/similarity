@@ -36,7 +36,26 @@ TEST_F(similarity_checker_fixture, alpha_both_empty_string) {
 	std::string s2 = "";
 	EXPECT_EQ(sc.get_alpha_score(s1, s2), 40);
 }
-
+TEST_F(similarity_checker_fixture, alpha_ASD_DSA) {
+	std::string s1 = "ASD";
+	std::string s2 = "DSA";
+	EXPECT_EQ(sc.get_alpha_score(s1, s2), 40);
+}
+TEST_F(similarity_checker_fixture, alpha_A_BB) {
+	std::string s1 = "A";
+	std::string s2 = "BB";
+	EXPECT_EQ(sc.get_alpha_score(s1, s2), 0);
+}
+TEST_F(similarity_checker_fixture, alpha_AAABB_BA) {
+	std::string s1 = "AAABB";
+	std::string s2 = "BA";
+	EXPECT_EQ(sc.get_alpha_score(s1, s2), 40);
+}
+TEST_F(similarity_checker_fixture, alpha_AA_AAE) {
+	std::string s1 = "AA";
+	std::string s2 = "AAE";
+	EXPECT_EQ(sc.get_alpha_score(s1, s2), 0);
+}
 int main() {
 	testing::InitGoogleTest();
 	return RUN_ALL_TESTS();
