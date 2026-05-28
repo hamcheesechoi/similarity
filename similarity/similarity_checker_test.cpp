@@ -1,0 +1,18 @@
+#include "gtest/gtest.h"
+#include "similarity_checker.cpp"
+
+class similarity_checker_fixture : public ::testing::Test {
+public:
+	similarity_checker sc;
+};
+
+TEST_F(similarity_checker_fixture, same_length) {
+	std::string s1 = "ABC";
+	std::string s2 = "ABC";
+	EXPECT_EQ(sc.get_length_score(s1, s2), 60);
+}
+
+int main() {
+	testing::InitGoogleTest();
+	return RUN_ALL_TESTS();
+}
