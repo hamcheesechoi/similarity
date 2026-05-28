@@ -16,6 +16,11 @@ TEST_F(similarity_checker_fixture, zero_score) {
 	std::string s2 = "A";
 	EXPECT_EQ(sc.get_length_score(s1, s2), 0);
 }
+TEST_F(similarity_checker_fixture, half_score) {
+	std::string s1 = "ABCDEF";
+	std::string s2 = "ABAA";
+	EXPECT_EQ(sc.get_length_score(s1, s2), 30);
+}
 
 int main() {
 	testing::InitGoogleTest();
