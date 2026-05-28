@@ -38,4 +38,8 @@ public:
 
 		return same_cnt / total_cnt * 40;
 	}
+
+	double get_total_score(const std::string& s1, const std::string& s2) {
+		return get_length_score(s1, s2) + get_alpha_score(s1, s2);
+	}
 };
